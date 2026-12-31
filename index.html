@@ -53,24 +53,34 @@
 
   <div class="wallet">
     <div>
-      <div class="label">My Balance</div>
+      <div class="label" id="lbl-balance">My Balance</div>
       <div class="amount" id="balance">$0.00</div>
     </div>
-    <button class="add-btn" onclick="addFunds()">➕ Add Funds</button>
+    <button class="add-btn" id="btn-add" onclick="addFunds()">➕ Add Funds</button>
+    <select id="langsel" onchange="setLang(this.value)" style="margin-top:10px;padding:8px;border-radius:10px;border:none;font-weight:700">
+      <option value="en">🇬🇧 English</option><option value="bn">🇧🇩 বাংলা</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="hi">🇮🇳 हिन्दी</option><option value="ru">🇷🇺 Русский</option><option value="es">🇪🇸 Español</option>
+    </select>
   </div>
 
   <div class="cats" id="cats"></div>
   <div class="grid" id="grid"></div>
 
   <div class="bottom-nav">
-    <button onclick="toast('🛍️ Shop')"><span>🛍️</span>Shop</button>
-    <button onclick="toast('💰 Balance bot-e /balance diye dekho')"><span>💰</span>Balance</button>
-    <button onclick="toast('🧾 Orders bot-e /myorders diye dekho')"><span>🧾</span>Orders</button>
-    <button onclick="toast('🆘 Support bot-e /support likho')"><span>🆘</span>Support</button>
+    <button onclick="toast('🛍️ Shop')"><span>🛍️</span><span id='nav-shop'>Shop</span></button>
+    <button onclick="toast('💰 Balance bot-e /balance diye dekho')"><span>💰</span><span id='nav-balance'>Balance</span></button>
+    <button onclick="toast('🧾 Orders bot-e /myorders diye dekho')"><span>🧾</span><span id='nav-orders'>Orders</span></button>
+    <button onclick="toast('🆘 Support bot-e /support likho')"><span>🆘</span><span id='nav-support'>Support</span></button>
   </div>
   <div class="toast" id="toast"></div>
 
 <script>
+const I18N={en:{bal:'My Balance',add:'➕ Add Funds',shop:'Shop',balance:'Balance',orders:'Orders',support:'Support'},
+bn:{bal:'আমার ব্যালেন্স',add:'➕ টাকা যোগ করুন',shop:'শপ',balance:'ব্যালেন্স',orders:'অর্ডার',support:'সাপোর্ট'},
+vi:{bal:'Số dư của tôi',add:'➕ Nạp tiền',shop:'Cửa hàng',balance:'Số dư',orders:'Đơn hàng',support:'Hỗ trợ'},
+hi:{bal:'मेरा बैलेंस',add:'➕ पैसे जोड़ें',shop:'शॉप',balance:'बैलेंस',orders:'ऑर्डर',support:'सपोर्ट'},
+ru:{bal:'Мой баланс',add:'➕ Пополнить',shop:'Магазин',balance:'Баланс',orders:'Заказы',support:'Поддержка'},
+es:{bal:'Mi saldo',add:'➕ Añadir fondos',shop:'Tienda',balance:'Saldo',orders:'Pedidos',support:'Soporte'}};
+function setLang(l){const d=I18N[l]||I18N.en;document.getElementById('lbl-balance').textContent=d.bal;document.getElementById('btn-add').textContent=d.add;document.getElementById('nav-shop').textContent=d.shop;document.getElementById('nav-balance').textContent=d.balance;document.getElementById('nav-orders').textContent=d.orders;document.getElementById('nav-support').textContent=d.support;try{localStorage.setItem('lang',l)}catch(e){}}
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 
@@ -125,6 +135,7 @@ if (tgUser && tgUser.id) {
     document.getElementById('balance').textContent = '$' + Number(u.balance||0).toFixed(2);
   }).catch(()=>{});
 }
+try{const sl=localStorage.getItem('lang')||((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||'en').slice(0,2);if(I18N[sl]){document.getElementById('langsel').value=sl;setLang(sl);}}catch(e){}
 fetch('/api/products').then(r=>r.json()).then(d=>{
   if (d.products && d.products.length) products = d.products;
   renderCats(); renderGrid();
