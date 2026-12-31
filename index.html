@@ -58,7 +58,7 @@
     </div>
     <button class="add-btn" id="btn-add" onclick="addFunds()">➕ Add Funds</button>
     <select id="langsel" onchange="setLang(this.value)" style="margin-top:10px;padding:8px;border-radius:10px;border:none;font-weight:700">
-      <option value="en">🇬🇧 English</option><option value="bn">🇧🇩 বাংলা</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="hi">🇮🇳 हिन्दी</option><option value="ru">🇷🇺 Русский</option><option value="es">🇪🇸 Español</option>
+      <option value="zh" selected>🇨🇳 中文</option><option value="en">🇬🇧 English</option><option value="bn">🇧🇩 বাংলা</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="hi">🇮🇳 हिन्दी</option><option value="ru">🇷🇺 Русский</option><option value="es">🇪🇸 Español</option>
     </select>
   </div>
 
@@ -74,13 +74,13 @@
   <div class="toast" id="toast"></div>
 
 <script>
-const I18N={en:{bal:'My Balance',add:'➕ Add Funds',shop:'Shop',balance:'Balance',orders:'Orders',support:'Support'},
+const I18N={zh:{bal:'我的余额',add:'➕ 充值',shop:'商店',balance:'余额',orders:'订单',support:'客服'},en:{bal:'My Balance',add:'➕ Add Funds',shop:'Shop',balance:'Balance',orders:'Orders',support:'Support'},
 bn:{bal:'আমার ব্যালেন্স',add:'➕ টাকা যোগ করুন',shop:'শপ',balance:'ব্যালেন্স',orders:'অর্ডার',support:'সাপোর্ট'},
 vi:{bal:'Số dư của tôi',add:'➕ Nạp tiền',shop:'Cửa hàng',balance:'Số dư',orders:'Đơn hàng',support:'Hỗ trợ'},
 hi:{bal:'मेरा बैलेंस',add:'➕ पैसे जोड़ें',shop:'शॉप',balance:'बैलेंस',orders:'ऑर्डर',support:'सपोर्ट'},
 ru:{bal:'Мой баланс',add:'➕ Пополнить',shop:'Магазин',balance:'Баланс',orders:'Заказы',support:'Поддержка'},
 es:{bal:'Mi saldo',add:'➕ Añadir fondos',shop:'Tienda',balance:'Saldo',orders:'Pedidos',support:'Soporte'}};
-function setLang(l){const d=I18N[l]||I18N.en;document.getElementById('lbl-balance').textContent=d.bal;document.getElementById('btn-add').textContent=d.add;document.getElementById('nav-shop').textContent=d.shop;document.getElementById('nav-balance').textContent=d.balance;document.getElementById('nav-orders').textContent=d.orders;document.getElementById('nav-support').textContent=d.support;try{localStorage.setItem('lang',l)}catch(e){}}
+function setLang(l){const d=I18N[l]||I18N.zh;document.getElementById('lbl-balance').textContent=d.bal;document.getElementById('btn-add').textContent=d.add;document.getElementById('nav-shop').textContent=d.shop;document.getElementById('nav-balance').textContent=d.balance;document.getElementById('nav-orders').textContent=d.orders;document.getElementById('nav-support').textContent=d.support;try{localStorage.setItem('lang',l)}catch(e){}}
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 
@@ -135,7 +135,7 @@ if (tgUser && tgUser.id) {
     document.getElementById('balance').textContent = '$' + Number(u.balance||0).toFixed(2);
   }).catch(()=>{});
 }
-try{const sl=localStorage.getItem('lang')||((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||'en').slice(0,2);if(I18N[sl]){document.getElementById('langsel').value=sl;setLang(sl);}}catch(e){}
+try{const sl=localStorage.getItem('lang')||((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||'zh').slice(0,2);if(I18N[sl]){document.getElementById('langsel').value=sl;setLang(sl);}}catch(e){}
 fetch('/api/products').then(r=>r.json()).then(d=>{
   if (d.products && d.products.length) products = d.products;
   renderCats(); renderGrid();
