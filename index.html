@@ -119,6 +119,12 @@ function renderGrid(){
       <button class="buy" onclick="buy('${p.name.replace(/'/g,"")}')">Buy</button></div>
     </div>`).join('');
 }
+const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+if (tgUser && tgUser.id) {
+  fetch('/api/user?id=' + tgUser.id).then(r=>r.json()).then(u=>{
+    document.getElementById('balance').textContent = '$' + Number(u.balance||0).toFixed(2);
+  }).catch(()=>{});
+}
 fetch('/api/products').then(r=>r.json()).then(d=>{
   if (d.products && d.products.length) products = d.products;
   renderCats(); renderGrid();
