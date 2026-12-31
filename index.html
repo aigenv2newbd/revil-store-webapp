@@ -48,7 +48,7 @@
 <body>
   <div class="header">
     <div class="logo">REvil ✘ Store</div>
-    <div class="tagline">🤖 AI Tools • 👑 Premium • 📦 Digital Products — Instant Delivery ⚡</div>
+    <div class="tagline" id="tagline">🤖 AI 工具 • 👑 高级会员 • 📦 数字产品 — 即时发货 ⚡</div>
   </div>
 
   <div class="wallet">
@@ -66,21 +66,25 @@
   <div class="grid" id="grid"></div>
 
   <div class="bottom-nav">
-    <button onclick="toast('🛍️ Shop')"><span>🛍️</span><span id='nav-shop'>Shop</span></button>
-    <button onclick="toast('💰 Balance bot-e /balance diye dekho')"><span>💰</span><span id='nav-balance'>Balance</span></button>
-    <button onclick="toast('🧾 Orders bot-e /myorders diye dekho')"><span>🧾</span><span id='nav-orders'>Orders</span></button>
-    <button onclick="toast('🆘 Support bot-e /support likho')"><span>🆘</span><span id='nav-support'>Support</span></button>
+    <button onclick="toast('🛍️ '+cur().shop)"><span>🛍️</span><span id='nav-shop'>Shop</span></button>
+    <button onclick="toast(cur().balToast)"><span>💰</span><span id='nav-balance'>Balance</span></button>
+    <button onclick="toast(cur().ordToast)"><span>🧾</span><span id='nav-orders'>Orders</span></button>
+    <button onclick="toast(cur().supToast)"><span>🆘</span><span id='nav-support'>Support</span></button>
   </div>
   <div class="toast" id="toast"></div>
 
 <script>
-const I18N={zh:{bal:'我的余额',add:'➕ 充值',shop:'商店',balance:'余额',orders:'订单',support:'客服'},en:{bal:'My Balance',add:'➕ Add Funds',shop:'Shop',balance:'Balance',orders:'Orders',support:'Support'},
-bn:{bal:'আমার ব্যালেন্স',add:'➕ টাকা যোগ করুন',shop:'শপ',balance:'ব্যালেন্স',orders:'অর্ডার',support:'সাপোর্ট'},
-vi:{bal:'Số dư của tôi',add:'➕ Nạp tiền',shop:'Cửa hàng',balance:'Số dư',orders:'Đơn hàng',support:'Hỗ trợ'},
-hi:{bal:'मेरा बैलेंस',add:'➕ पैसे जोड़ें',shop:'शॉप',balance:'बैलेंस',orders:'ऑर्डर',support:'सपोर्ट'},
-ru:{bal:'Мой баланс',add:'➕ Пополнить',shop:'Магазин',balance:'Баланс',orders:'Заказы',support:'Поддержка'},
-es:{bal:'Mi saldo',add:'➕ Añadir fondos',shop:'Tienda',balance:'Saldo',orders:'Pedidos',support:'Soporte'}};
-function setLang(l){const d=I18N[l]||I18N.zh;document.getElementById('lbl-balance').textContent=d.bal;document.getElementById('btn-add').textContent=d.add;document.getElementById('nav-shop').textContent=d.shop;document.getElementById('nav-balance').textContent=d.balance;document.getElementById('nav-orders').textContent=d.orders;document.getElementById('nav-support').textContent=d.support;try{localStorage.setItem('lang',l)}catch(e){}}
+const I18N={
+zh:{bal:'我的余额',add:'➕ 充值',shop:'商店',balance:'余额',orders:'订单',support:'客服',tagline:'🤖 AI 工具 • 👑 高级会员 • 📦 数字产品 — 即时发货 ⚡',buy:'购买',all:'全部',cats:{'AI Tools':'AI 工具',Premium:'高级会员',Digital:'数字产品'},addToast:'➕ 请在机器人中使用 /addbalance 通过 BEP20 充值',buyToast:'请在机器人中打开产品并点击购买',balToast:'💰 请在机器人中使用 /balance 查看余额',ordToast:'🧾 请在机器人中使用 /myorders 查看订单',supToast:'🆘 请在机器人中使用 /support 联系客服'},
+en:{bal:'My Balance',add:'➕ Add Funds',shop:'Shop',balance:'Balance',orders:'Orders',support:'Support',tagline:'🤖 AI Tools • 👑 Premium • 📦 Digital Products — Instant Delivery ⚡',buy:'Buy',all:'All',cats:{'AI Tools':'AI Tools',Premium:'Premium',Digital:'Digital'},addToast:'➕ Use /addbalance in the bot to top up via BEP20',buyToast:'open this product in the bot and tap Buy',balToast:'💰 Use /balance in the bot to view your balance',ordToast:'🧾 Use /myorders in the bot to view your orders',supToast:'🆘 Use /support in the bot to contact support'},
+bn:{bal:'আমার ব্যালেন্স',add:'➕ টাকা যোগ করুন',shop:'শপ',balance:'ব্যালেন্স',orders:'অর্ডার',support:'সাপোর্ট',tagline:'🤖 AI টুলস • 👑 প্রিমিয়াম • 📦 ডিজিটাল প্রোডাক্ট — তাৎক্ষণিক ডেলিভারি ⚡',buy:'কিনুন',all:'সব',cats:{'AI Tools':'AI টুলস',Premium:'প্রিমিয়াম',Digital:'ডিজিটাল'},addToast:'➕ BEP20 দিয়ে টপ আপ করতে বটে /addbalance ব্যবহার করুন',buyToast:'বটে এই প্রোডাক্টটি খুলে কিনুন চাপুন',balToast:'💰 ব্যালেন্স দেখতে বটে /balance ব্যবহার করুন',ordToast:'🧾 অর্ডার দেখতে বটে /myorders ব্যবহার করুন',supToast:'🆘 সাপোর্টের জন্য বটে /support ব্যবহার করুন'},
+vi:{bal:'Số dư của tôi',add:'➕ Nạp tiền',shop:'Cửa hàng',balance:'Số dư',orders:'Đơn hàng',support:'Hỗ trợ',tagline:'🤖 Công cụ AI • 👑 Premium • 📦 Sản phẩm số — Giao hàng tức thì ⚡',buy:'Mua',all:'Tất cả',cats:{'AI Tools':'Công cụ AI',Premium:'Premium',Digital:'Kỹ thuật số'},addToast:'➕ Dùng /addbalance trong bot để nạp qua BEP20',buyToast:'mở sản phẩm này trong bot và nhấn Mua',balToast:'💰 Dùng /balance trong bot để xem số dư',ordToast:'🧾 Dùng /myorders trong bot để xem đơn hàng',supToast:'🆘 Dùng /support trong bot để liên hệ hỗ trợ'},
+hi:{bal:'मेरा बैलेंस',add:'➕ पैसे जोड़ें',shop:'शॉप',balance:'बैलेंस',orders:'ऑर्डर',support:'सपोर्ट',tagline:'🤖 AI टूल्स • 👑 प्रीमियम • 📦 डिजिटल प्रोडक्ट — तुरंत डिलीवरी ⚡',buy:'खरीदें',all:'सभी',cats:{'AI Tools':'AI टूल्स',Premium:'प्रीमियम',Digital:'डिजिटल'},addToast:'➕ BEP20 से टॉप-अप के लिए बॉट में /addbalance उपयोग करें',buyToast:'बॉट में यह प्रोडक्ट खोलकर खरीदें दबाएँ',balToast:'💰 बैलेंस देखने के लिए बॉट में /balance उपयोग करें',ordToast:'🧾 ऑर्डर देखने के लिए बॉट में /myorders उपयोग करें',supToast:'🆘 सपोर्ट के लिए बॉट में /support उपयोग करें'},
+ru:{bal:'Мой баланс',add:'➕ Пополнить',shop:'Магазин',balance:'Баланс',orders:'Заказы',support:'Поддержка',tagline:'🤖 ИИ-инструменты • 👑 Премиум • 📦 Цифровые товары — Мгновенная доставка ⚡',buy:'Купить',all:'Все',cats:{'AI Tools':'ИИ-инструменты',Premium:'Премиум',Digital:'Цифровые товары'},addToast:'➕ Используйте /addbalance в боте для пополнения через BEP20',buyToast:'откройте этот товар в боте и нажмите «Купить»',balToast:'💰 Используйте /balance в боте, чтобы посмотреть баланс',ordToast:'🧾 Используйте /myorders в боте, чтобы посмотреть заказы',supToast:'🆘 Используйте /support в боте, чтобы связаться с поддержкой'},
+es:{bal:'Mi saldo',add:'➕ Añadir fondos',shop:'Tienda',balance:'Saldo',orders:'Pedidos',support:'Soporte',tagline:'🤖 Herramientas de IA • 👑 Premium • 📦 Productos digitales — Entrega instantánea ⚡',buy:'Comprar',all:'Todos',cats:{'AI Tools':'Herramientas de IA',Premium:'Premium',Digital:'Digital'},addToast:'➕ Usa /addbalance en el bot para recargar vía BEP20',buyToast:'abre este producto en el bot y toca Comprar',balToast:'💰 Usa /balance en el bot para ver tu saldo',ordToast:'🧾 Usa /myorders en el bot para ver tus pedidos',supToast:'🆘 Usa /support en el bot para contactar con soporte'}};
+let curLang='zh';
+function cur(){return I18N[curLang]||I18N.zh;}
+function setLang(l){curLang=I18N[l]?l:'zh';const d=cur();document.getElementById('lbl-balance').textContent=d.bal;document.getElementById('btn-add').textContent=d.add;document.getElementById('nav-shop').textContent=d.shop;document.getElementById('nav-balance').textContent=d.balance;document.getElementById('nav-orders').textContent=d.orders;document.getElementById('nav-support').textContent=d.support;document.getElementById('tagline').textContent=d.tagline;try{localStorage.setItem('lang',curLang)}catch(e){} if(typeof renderCats==='function'){renderCats();renderGrid();}}
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 
@@ -107,16 +111,16 @@ function toast(msg){
   t.textContent = msg; t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'), 2600);
 }
-function addFunds(){ toast('➕ Bot-e /addbalance likhe BEP20 deposit koro'); }
+function addFunds(){ toast(cur().addToast); }
 function buy(name){
   if (tg && tg.sendData) tg.sendData(JSON.stringify({action:'buy', product:name}));
-  toast('🛍️ ' + name + ' kinte bot-e Products theke Buy chap dao');
+  toast('🛍️ ' + name + ' — ' + cur().buyToast);
 }
 function renderCats(){
   const cats = ['All', ...new Set(products.map(p=>p.category||'Digital'))];
   const icons = {All:'🔥','AI Tools':'🤖',Premium:'👑',Digital:'📦'};
   document.getElementById('cats').innerHTML = cats.map(c =>
-    `<div class="cat ${c===activeCat?'active':''}" onclick="setCat('${c}')">${icons[c]||'🛒'} ${c}</div>`).join('');
+    `<div class="cat ${c===activeCat?'active':''}" onclick="setCat('${c}')">${icons[c]||'🛒'} ${c==='All'?cur().all:(cur().cats[c]||c)}</div>`).join('');
 }
 function setCat(c){ activeCat = c; renderCats(); renderGrid(); }
 function renderGrid(){
@@ -126,7 +130,7 @@ function renderGrid(){
       <div class="icon">${p.icon||'📦'}</div>
       <h3>${p.name}</h3><p>${p.description||''}</p>
       <div class="price-row"><div class="price">$${Number(p.price).toFixed(2)}</div>
-      <button class="buy" onclick="buy('${p.name.replace(/'/g,"")}')">Buy</button></div>
+      <button class="buy" onclick="buy('${p.name.replace(/'/g,"")}')">${cur().buy}</button></div>
     </div>`).join('');
 }
 const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
